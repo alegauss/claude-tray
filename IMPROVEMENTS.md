@@ -944,6 +944,34 @@ call.
 Done when installing from the Store beside a winget copy and signing in leaves the package running,
 or names the copy that is running and offers the switch.
 
+### CVIII.4 Renaming the app to Pace Tray (T467)
+
+On 2026-12-16 Microsoft's certification removed 9P27BHWNT56D from the Store under policy 10.1.1.1,
+Inaccurate Representation: "the product name contains the title of another piece of software or
+service", in every language listing. The name was already the "X for Claude Code" form that replaced
+Claude Code Tray, and it passed the first certification; the report itself says a later review may
+apply newer requirements. So any name that carries "Claude" can be refused again, and the fix is a
+name without it.
+
+The owner chose **Pace Tray** on 2026-12-20: it names what the app does differently (the pace
+against the limit, the forecast paced to the hours worked) and promises nothing about which tool it
+reads. "Usage Tray for AI Agent(s)" was ruled out because the app reads only Claude Code, and other
+agents are a non-goal (CVI), which is the same inaccurate-representation risk under another reading.
+
+The rename is everywhere, not only in the Store, so the app has one name: the package's display
+names, the Store title and listing text, the installer, winget, every lang file, the README and the
+site. "Claude Code" stays where it says what the app works with: the descriptions and the trademark
+notice. What does not move: the package identity `Alegauss.ClaudeCodeTray` (assigned by Partner
+Center), the winget id, `ClaudeTray.exe` and its execution alias (Claude Code's status line calls it
+by that name), the installer's AppId, the repository and the site's URL. Renaming any of those
+breaks upgrades or existing setups and gains nothing the Store asked for.
+
+Outside the repo: reserve "Pace Tray" in Partner Center, and ask Microsoft support to re-review,
+quoting the Product ID, since a removed app cannot simply be resubmitted.
+
+Done when no user-visible surface says "Usage Tray for Claude Code" and the Store accepts the new
+name.
+
 ## CX What a stranger meets first
 
 The first minutes of somebody who has never seen the app: what the first launch shows, what an icon

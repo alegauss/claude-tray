@@ -154,7 +154,7 @@ New-Item -ItemType Directory -Force $zipDir | Out-Null
 $zipPath = Join-Path $zipDir 'images.zip'
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
 $zip = [IO.Compression.ZipFile]::Open($zipPath, 'Create')
-$StoreTitle = 'Usage Tray for Claude Code'
+$StoreTitle = 'Pace Tray'
 $listingArt = [ordered]@{
     'PromotionalArt16x9' = 'hero-16x9-3840x2160.png'
     'StoreLogo9x16'      = 'poster-9x16-1440x2160.png'

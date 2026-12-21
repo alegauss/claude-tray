@@ -28,7 +28,7 @@
             ProcessorArchitecture="x64" />
 
   <Properties>
-    <DisplayName>Usage Tray for Claude Code</DisplayName>
+    <DisplayName>Pace Tray</DisplayName>
     <PublisherDisplayName>Alegauss</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -50,7 +50,7 @@
   <Applications>
     <Application Id="ClaudeTray" Executable="ClaudeTray.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-        DisplayName="Usage Tray for Claude Code"
+        DisplayName="Pace Tray"
         Description="Unofficial Windows tray app for your Claude Code limit."
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
@@ -62,7 +62,7 @@
           </uap5:AppExecutionAlias>
         </uap5:Extension>
         <desktop:Extension Category="windows.startupTask">
-          <desktop:StartupTask TaskId="ClaudeTray" Enabled="true" DisplayName="Usage Tray for Claude Code" />
+          <desktop:StartupTask TaskId="ClaudeTray" Enabled="true" DisplayName="Pace Tray" />
         </desktop:Extension>
       </Extensions>
     </Application>

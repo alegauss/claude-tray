@@ -147,11 +147,12 @@ internal static class StoreCanvas
         using var ink = new SolidBrush(Ink);
         using var soft = new SolidBrush(Soft);
         using StringFormat typo = Typographic();
-        g.DrawString("Usage Tray", name, ink, 166, 50, typo);
-        g.DrawString("for Claude Code", by, soft, 168, 106, typo);
+        // No "for Claude Code" under the name (T467): the Store reads its screenshots as part of the listing.
+        g.DrawString("Pace Tray", name, ink, 166, 50, typo);
+        g.DrawString("by Alegauss", by, soft, 168, 106, typo);
 
-        float end = 166 + Math.Max(g.MeasureString("Usage Tray", name, PointF.Empty, typo).Width,
-                                   g.MeasureString("for Claude Code", by, PointF.Empty, typo).Width + 2);
+        float end = 166 + Math.Max(g.MeasureString("Pace Tray", name, PointF.Empty, typo).Width,
+                                   g.MeasureString("by Alegauss", by, PointF.Empty, typo).Width + 2);
         float rule = Math.Max(430, end + 28);
         using var pen = new Pen(Color.FromArgb(90, Soft), 2);
         g.DrawLine(pen, rule, 50, rule, 150);

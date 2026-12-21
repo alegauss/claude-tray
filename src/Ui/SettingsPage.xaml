@@ -1199,10 +1199,8 @@
                                                RenderOptions.BitmapScalingMode="HighQuality" />
                                     </Border>
                                     <StackPanel Margin="22,0,0,0" VerticalAlignment="Center" MaxWidth="360">
-                                        <!-- Broken where the Store art breaks it: left to wrap, it strands "Code". -->
                                         <TextBlock FontSize="29" FontWeight="Bold"
-                                                   Foreground="White" TextWrapping="Wrap"
-                                                   AutomationProperties.Name="Usage Tray for Claude Code"><Run Text="Usage Tray" /><LineBreak /><Run Text="for Claude Code" /></TextBlock>
+                                                   Foreground="White" TextWrapping="Wrap" Text="Pace Tray" />
                                         <TextBlock Text="{local:Loc settings.about.tagline}"
                                                    Margin="0,4,0,0" FontSize="13"
                                                    TextWrapping="Wrap" Foreground="#EEFFFFFF" />

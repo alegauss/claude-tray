@@ -252,7 +252,7 @@ internal static class StoreTrailer
         using (Bitmap logo = IconRenderer.RenderLogo(560))
             g.DrawImage(logo, W / 2f - 140, 150, 280, 280);
 
-        StoreCanvas.DrawRuns(g, new() { ("Usage Tray ", false), ("for Claude Code", true) }, "Segoe UI", FontStyle.Bold, 96, 56, W - 200, W / 2f, 580, centred: true);
+        StoreCanvas.DrawRuns(g, new() { ("Pace ", false), ("Tray", true) }, "Segoe UI", FontStyle.Bold, 96, 56, W - 200, W / 2f, 580, centred: true);
         using StringFormat centre = new() { Alignment = StringAlignment.Center };
         using var soft = new SolidBrush(StoreCanvas.Soft);
         using var ink = new SolidBrush(StoreCanvas.Ink);

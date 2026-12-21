@@ -348,11 +348,11 @@ internal static class IconRenderer
         using var muted = new SolidBrush(Color.FromArgb(185, 182, 178));
         using var faint = new SolidBrush(Color.FromArgb(130, 126, 122));
 
-        g.DrawString("Usage Tray", titleFont, white, tx, 168);
-        g.DrawString("for Claude Code", titleFont, clay, tx, 268);
+        g.DrawString("Pace", titleFont, white, tx, 168);
+        g.DrawString("Tray", titleFont, clay, tx, 268);
 
         var tagRect = new RectangleF(tx + 2, 396, w - tx - 80, 170);
-        g.DrawString("Rate-limit %, burn-rate projection, and a 24h usage breakdown — always in your Windows tray.",
+        g.DrawString("Your Claude Code limit, burn-rate projection and a 24h usage breakdown — always in your Windows tray.",
             tagFont, muted, tagRect);
 
         g.DrawString("github.com/alegauss/claude-tray", urlFont, faint, tx + 2, h - 70);
@@ -379,7 +379,7 @@ internal static class IconRenderer
         // The longer line must fit the narrow 9:16 canvas with a margin, so the size yields to the width.
         using (var probe = new Font("Segoe UI", titleSize, FontStyle.Bold, GraphicsUnit.Pixel))
         {
-            float wide = g.MeasureString("for Claude Code", probe).Width;
+            float wide = Math.Max(g.MeasureString("Pace", probe).Width, g.MeasureString("Tray", probe).Width);
             if (wide > w * 0.84f) titleSize *= w * 0.84f / wide;
         }
         using var titleFont = new Font("Segoe UI", titleSize, FontStyle.Bold, GraphicsUnit.Pixel);
@@ -400,10 +400,10 @@ internal static class IconRenderer
         using var clay = new SolidBrush(ClaudeClay);
         using var centre = new StringFormat { Alignment = StringAlignment.Center };
         float ty = top + logo + gap;
-        // The product's name leads (T454's certification report, policy 10.1.1.1): a title may not open on
-        // the name of the product it refers to, and the art is read as part of the listing.
-        g.DrawString("Usage Tray", titleFont, white, new RectangleF(0, ty, w, lineH * 1.2f), centre);
-        g.DrawString("for Claude Code", titleFont, clay, new RectangleF(0, ty + lineH, w, lineH * 1.2f), centre);
+        // The name alone (T467): certification read the art as part of the listing and refused, under policy
+        // 10.1.1.1, a product name that carries another product's title, even as "for Claude Code".
+        g.DrawString("Pace", titleFont, white, new RectangleF(0, ty, w, lineH * 1.2f), centre);
+        g.DrawString("Tray", titleFont, clay, new RectangleF(0, ty + lineH, w, lineH * 1.2f), centre);
 
         return bmp;
     }
